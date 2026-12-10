@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skein UI</title><script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef0f6;--surface:#fff;--sunk:#e4e7f1;--line:#d5d9e8;--ink:#171a2e;--mute:#5d6384;--pri:#3d3df5;--pri-ink:#fff;--pri-soft:#e3e3ff;--gold:#ffb534;--sea:#12a07c;--rose:#ee4466;--r:14px;--disp:'Bricolage Grotesque',Georgia,serif;--body:'Figtree',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1020;--surface:#171a2e;--sunk:#1f2340;--line:#2c3157;--ink:#eceefb;--mute:#9aa1cc;--pri:#8b8bff;--pri-ink:#0e1020;--pri-soft:#26275a;--sea:#3fd3aa;--rose:#ff7a93;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1020;--surface:#171a2e;--sunk:#1f2340;--line:#2c3157;--ink:#eceefb;--mute:#9aa1cc;--pri:#8b8bff;--pri-ink:#0e1020;--pri-soft:#26275a;--sea:#3fd3aa;--rose:#ff7a93;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.02em;line-height:1.1}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bar{max-width:980px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar .name{font:800 20px var(--disp);display:flex;align-items:center;gap:8px;margin-right:auto}
+nav.main{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:12px}
+nav.main button{border:0;background:none;color:var(--mute);font:600 14px var(--body);padding:7px 14px;border-radius:9px;cursor:pointer}
+nav.main button[aria-selected=true]{background:var(--surface);color:var(--ink)}
+.view{display:none}.view.on{display:block}
+section.block{padding:44px 0 8px}
+h2{font-size:32px;margin-bottom:8px}h3{font-size:19px;margin:26px 0 10px}
+p.lead{color:var(--mute);max-width:60ch;margin:0 0 20px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.stage.col{flex-direction:column;align-items:stretch}
+pre{background:var(--sunk);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,monospace;margin:10px 0 0}
+.tbl{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th{text-align:left;font-weight:600;color:var(--mute);padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}td:nth-child(2){color:var(--pri);font-size:13px}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.toc a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+.toc a:hover{border-color:var(--pri)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+/* brand */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:48px 0 8px}
+.hero h1{font-size:clamp(44px,9vw,84px);font-weight:800}
+.hero .mark{background:var(--pri);border-radius:36px;aspect-ratio:1;display:grid;place-items:center;max-width:300px;width:100%;justify-self:center}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw div{border-radius:var(--r);padding:14px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;border:1px solid var(--line)}
+.sw b{font:700 16px var(--disp)}
+.typebox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:12px}
+.voice{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.voice div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+/* components */
+.btn{font:600 15px var(--body);border:0;border-radius:11px;padding:10px 18px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;background:var(--pri);color:var(--pri-ink);transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.soft{background:var(--pri-soft);color:var(--pri)}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.danger{background:var(--rose);color:var(--pri-ink)}
+.btn.sm{padding:6px 12px;font-size:13px}.btn.lg{padding:14px 24px;font-size:17px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ib{width:38px;height:38px;border-radius:50%;border:0;background:none;color:var(--mute);display:inline-grid;place-items:center;cursor:pointer}
+.ib:hover{background:var(--sunk);color:var(--ink)}
+.ib.on-boost{color:var(--sea)}.ib.on-fav{color:var(--ink)}
+.av{--s:44px;width:var(--s);height:var(--s);border-radius:32%;display:inline-grid;place-items:center;font:800 calc(var(--s)*.4) var(--disp);color:var(--pri-ink);position:relative;flex:none}
+.av.s{--s:30px}.av.l{--s:64px}
+.av .dot{position:absolute;right:-3px;bottom:-3px;width:34%;height:34%;border-radius:50%;background:var(--sea);border:2.5px solid var(--surface)}
+.badge{font:600 12px var(--body);padding:2px 9px;border-radius:99px;background:var(--sunk);color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.badge.pri{background:var(--pri-soft);color:var(--pri)}.badge.sea{background:color-mix(in srgb,var(--sea) 18%,transparent);color:var(--sea)}.badge.gold{background:color-mix(in srgb,var(--gold) 28%,transparent);color:var(--ink)}
+.count{background:var(--rose);color:var(--pri-ink);font:700 12px var(--body);min-width:20px;height:20px;border-radius:99px;display:inline-grid;place-items:center;padding:0 6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;border:1px solid var(--line);border-radius:99px;padding:3px 12px 3px 4px;background:var(--surface)}
+.chip i{width:20px;height:20px;border-radius:50%;background:var(--sea);display:inline-block}
+.field label{display:block;font:600 14px var(--body);margin-bottom:5px}
+.field input,.field textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--mute);border-radius:11px;padding:10px 13px}
+.field input:focus,.field textarea:focus{border-color:var(--pri);outline:0;box-shadow:0 0 0 3px var(--pri-soft)}
+.field .hint{font-size:13px;color:var(--mute);margin-top:4px}.field.err input{border-color:var(--rose)}.field.err .hint{color:var(--rose)}
+.sw-t{width:46px;height:28px;border-radius:99px;border:0;background:var(--mute);position:relative;cursor:pointer;transition:background .15s}
+.sw-t::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw-t[aria-checked=true]{background:var(--pri)}.sw-t[aria-checked=true]::after{transform:translateX(18px)}
+.tabs{display:flex;border-bottom:1.5px solid var(--line);width:100%}
+.tabs button{flex:1;border:0;background:none;padding:11px 8px;font:600 15px var(--body);color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--pri)}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;width:100%}
+.post .hd{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.post .hd b{font-weight:600}.post .hd span{color:var(--mute);font-size:14px}
+.post .body{grid-column:2}.post .body p{margin:2px 0 0}
+.acts{grid-column:2;display:flex;justify-content:space-between;max-width:320px;margin-left:-8px}
+.acts .ib{width:auto;padding:0 10px;gap:6px;height:34px;font:500 13px var(--body);border-radius:99px}
+.cw{grid-column:2;border:1.5px dashed var(--line);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.toast{background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 16px;display:flex;gap:14px;align-items:center;font-size:14px;max-width:380px}
+.toast button{background:none;border:0;color:var(--gold);font:700 14px var(--body);cursor:pointer;margin-left:auto}
+.compose{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;width:100%}
+.compose textarea{width:100%;border:0;background:none;font:inherit;color:var(--ink);resize:none;min-height:70px}
+.compose textarea:focus{outline:0}
+.compose .ft{display:flex;align-items:center;gap:4px}.compose .ft .btn{margin-left:auto}
+.lucide{width:20px;height:20px;stroke-width:2;flex:none}.btn .lucide{width:18px;height:18px}.ib.on-fav .lucide{fill:var(--gold)}
+@keyframes pop{40%{transform:scale(1.45) rotate(-14deg)}}@keyframes wob{30%{transform:rotate(-14deg) scale(1.08)}60%{transform:rotate(9deg)}}
+.ib.on-boost .lucide,.ib.on-fav .lucide{animation:pop .35s}.hero .mark{cursor:pointer;transition:background .3s}.hero .mark.go svg{animation:wob .6s}
+.tstack{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:20;width:max-content;max-width:92vw}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;font-size:14px;color:var(--mute)}.stat b{display:block;font:800 34px var(--disp);color:var(--ink)}
+.badge.bad{background:color-mix(in srgb,var(--rose) 18%,transparent);color:var(--rose)}.t{display:flex;gap:10px;align-items:center}.t .lucide{width:18px;height:18px}.ok{color:var(--sea)}.no{color:var(--rose)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;width:100%}.igrid div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute);padding:12px 4px;border-radius:12px;background:var(--sunk)}.igrid .lucide{width:24px;height:24px;color:var(--pri)}
+.dot2{width:16px;height:16px;border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:6px;border:1px solid var(--line)}.sp{height:14px;background:var(--pri);border-radius:4px;margin:6px 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mk" viewBox="0 0 48 48"><path d="M13 14c0-6 22-6 22 4s-22 8-22 18c0 8 22 7 22 0" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><circle cx="13" cy="14" r="4.2" style="fill:var(--gold)"/><circle cx="35" cy="36" r="4.2" style="fill:var(--gold)"/></symbol>
+<symbol id="i-rep" viewBox="0 0 24 24"><path d="M7 7h10l-2.5-2.5M17 17H7l2.5 2.5M17 7v4M7 17v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-re" viewBox="0 0 24 24"><path d="M5 5h14v10H10l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="m5 17 5-4 4 3 3-2 3 2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 12h16M12 4c-3 3-3 13 0 16M12 4c3 3 3 13 0 16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="bar">
+<div class="name"><svg width="30" height="30" style="color:var(--pri)"><use href="#mk"/></svg>Skein UI</div>
+<nav class="main" role="tablist"><button role="tab" data-v="brand" aria-selected="true">Brand</button><button role="tab" data-v="components" aria-selected="false">Components</button><button role="tab" data-v="guide" aria-selected="false">Style guide</button><button role="tab" data-v="access" aria-selected="false">Access</button></nav><button class="btn soft sm" id="reroll"><i data-lucide="dices"></i>Reroll colours</button>
+</div></header>
+
+<div class="wrap">
+<!-- BRAND -->
+<main class="view on" id="v-brand">
+<div class="hero"><div><h1>Skein</h1><p class="lead" style="font-size:19px;margin-top:14px">One thread per server, one tangle of people. Skein is a social app for a network nobody owns, and the brand should feel like a knot you can trust: loose enough to travel, tight enough to hold.</p></div>
+<div class="mark"><svg width="62%" height="62%" style="color:#fff"><use href="#mk"/></svg></div></div>
+
+<section class="block"><h2>Logo mark</h2><p class="lead">A single thread looping through itself, with a gold node at each end: two servers, one connection. The app icon puts the mark on the primary colour at a 28% corner radius.</p>
+<div class="stage" style="gap:22px">
+<div style="background:var(--pri);color:#fff;border-radius:28px;padding:18px"><svg width="64" height="64"><use href="#mk"/></svg></div>
+<div style="background:#171a2e;color:#fff;border-radius:28px;padding:18px"><svg width="64" height="64"><use href="#mk"/></svg></div>
+<div style="background:#ffb534;color:#171a2e;border-radius:28px;padding:18px"><svg width="64" height="64"><use href="#mk"/><style>.x{}</style></svg></div>
+<div style="color:var(--pri);display:flex;align-items:center;gap:10px"><svg width="44" height="44"><use href="#mk"/></svg><span style="font:800 36px var(--disp);color:var(--ink)">skein</span></div>
+</div><p class="lead" style="margin-top:12px;font-size:14px">Clear space: one node diameter on every side. Minimum size: 20px. Always lowercase in the wordmark. Never rotate, outline or recolor the nodes.</p></section>
+
+<section class="block"><h2>Colour</h2><p class="lead">The primary colour leads. Gold marks what’s yours (boosts, favourites, highlights). Sea means federated and verified. Rose is reserved for likes and destructive actions.</p>
+<div class="sw">
+<div style="background:#3d3df5;color:#fff"><b>Ultramarine</b>#3D3DF5 · primary</div>
+<div style="background:#171a2e;color:#fff"><b>Ink</b>#171A2E · text, dark surface</div>
+<div style="background:#ffb534"><b style="color:#171a2e">Marigold</b><span style="color:#171a2e">#FFB534 · highlight</span></div>
+<div style="background:#12a07c;color:#fff"><b>Seafoam</b>#12A07C · federated</div>
+<div style="background:#ee4466;color:#fff"><b>Rose</b>#EE4466 · like, danger</div>
+<div style="background:#eef0f6"><b style="color:#171a2e">Mist</b><span style="color:#171a2e">#EEF0F6 · background</span></div>
+</div><p class="lead" style="margin-top:12px;font-size:14px">Dark mode uses lighter variants of every colour. Every text pair is tested live in the Access tab, and rerolled palettes are adjusted until they pass. Tap the big mark, or press Reroll colours, to try a new thread.</p></section>
+
+<section class="block"><h2>Typography</h2>
+<div class="typebox"><div style="font:800 52px/1 var(--disp);letter-spacing:-.03em">Bricolage Grotesque</div><p class="lead" style="margin:10px 0 0">Display and headings, weights 600 and 800. Slightly quirky letterforms give the brand a human hand. Tight tracking (−2%) above 24px.</p></div>
+<div class="typebox"><div style="font:500 30px/1.2 var(--body)">Figtree: for every post, label and button.</div><p class="lead" style="margin:10px 0 0">Body at 16px / 1.55, weights 400 to 600. Open, friendly and very legible at small sizes. Handles stay in Figtree, never monospace.</p></div>
+<div class="tbl"><table><thead><tr><th>Step</th><th>Size</th><th>Use</th></tr></thead><tbody><tr><td>Display</td><td>44–84</td><td>Landing, onboarding</td></tr><tr><td>Title</td><td>32 / 19</td><td>Screens, sections</td></tr><tr><td>Body</td><td>16</td><td>Posts, forms</td></tr><tr><td>Small</td><td>13–14</td><td>Meta, hints, counts</td></tr></tbody></table></div></section>
+
+<section class="block"><h2>Voice</h2><p class="lead">Plain, warm, specific. Sentence case everywhere. Explain servers in human terms.</p>
+<div class="voice"><div><b>Say</b><p style="margin:6px 0 0">“Your post is on 3 servers.”<br>“Boost to your followers.”</p></div><div><b>Don’t say</b><p style="margin:6px 0 0">“Federated propagation succeeded.”<br>“Reblog to timeline.”</p></div><div><b>Errors</b><p style="margin:6px 0 0">Say what happened and what to do: “mastodon.example didn’t respond. We’ll retry in 5 minutes.”</p></div></div></section>
+
+<section class="block"><h2>Shape and motion</h2><p class="lead">People get squircle avatars (32% radius), servers get circles, so you can tell them apart at a glance. Corners: 11px controls, 14px surfaces, pill for tags. Motion only answers a tap: 100–150ms, ease-out.</p></section>
+</main>
+
+<div class="tstack" id="tstack" role="status" aria-live="polite"></div>
+<main class="view" id="v-guide"><section class="block" style="padding-top:36px"><h2>Style guide</h2><p class="lead">The rules that keep every screen recognisably Skein. If a rule here and a component disagree, fix the component.</p>
+<h3>Principles</h3><div class="voice"><div><b>Servers are visible</b><p style="margin:6px 0 0">Show where people live. Never bury the server in a menu.</p></div><div><b>Colour has jobs</b><p style="margin:6px 0 0">Primary acts, gold highlights, sea federates, rose warns. No decorative colour.</p></div><div><b>Calm by default</b><p style="margin:6px 0 0">Motion answers a tap. Nothing moves on its own.</p></div><div><b>AA is the floor</b><p style="margin:6px 0 0">If a palette or component fails a test in the Access tab, it doesn’t ship.</p></div></div>
+<h3>Iconography: Lucide only</h3><p class="lead">Lucide is the single icon set. Do not import, draw, paste or screenshot icons from anywhere else. The Access tab fails the build if any non-Lucide SVG appears (the logo mark is the one exception).</p>
+<div class="stage"><div class="igrid" id="igrid"></div></div>
+<div class="tbl"><table><thead><tr><th>Rule</th><th>Value</th><th>Why</th></tr></thead><tbody><tr><td>Sizes</td><td>16, 20, 24</td><td>20 default; 16 inside small buttons; 24 in navigation</td></tr><tr><td>Stroke</td><td>2px, fixed</td><td>Matches text weight; never customised</td></tr><tr><td>Colour</td><td>currentColor</td><td>Icons inherit text colour and flip in dark mode</td></tr><tr><td>Labels</td><td>Always named</td><td>Icon-only buttons need an aria-label; decorative icons are aria-hidden</td></tr><tr><td>Meaning</td><td>One icon, one action</td><td>repeat-2 is always boost, star is always favourite</td></tr></tbody></table></div>
+<pre>// eslint: block every other icon pack
+"no-restricted-imports": ["error", { "patterns": ["react-icons/*", "@heroicons/*", "@fortawesome/*", "phosphor-*"] }]</pre>
+<h3>Colour tokens</h3><p class="lead">Live from the current palette. Always use tokens, never raw hex.</p><div class="tbl"><table id="tokens"></table></div>
+<h3>Spacing and shape</h3><div class="stage col" style="align-items:stretch"><div>4px grid. Use 4, 8, 12, 16, 24, 32, 48.</div><div><div class="sp" style="width:4px"></div><div class="sp" style="width:8px"></div><div class="sp" style="width:16px"></div><div class="sp" style="width:32px"></div><div class="sp" style="width:48px"></div></div><div>Radius: 11px controls, 14px surfaces, 32% avatars, full circle for servers and pills. Never mix radii inside one surface.</div></div>
+<h3>Type</h3><div class="tbl"><table><thead><tr><th>Role</th><th>Font</th><th>Rules</th></tr></thead><tbody><tr><td>Headings</td><td>Bricolage Grotesque 600/800</td><td>Sentence case, −2% tracking above 24px</td></tr><tr><td>Everything else</td><td>Figtree 400–600</td><td>16px body, 1.55 line height, lines under 70 characters</td></tr><tr><td>Handles</td><td>Figtree</td><td>Never monospace</td></tr></tbody></table></div>
+<h3>Writing</h3><div class="voice"><div><b>Name the action</b><p style="margin:6px 0 0">“Post”, not “Submit”. The toast says “Posted”.</p></div><div><b>Explain servers plainly</b><p style="margin:6px 0 0">“Your post is on 3 servers.” Never “propagation”.</p></div><div><b>Errors help</b><p style="margin:6px 0 0">Say what happened and what to do. Never apologise or blame.</p></div><div><b>Sentence case</b><p style="margin:6px 0 0">No all caps labels, no exclamation marks in errors.</p></div><div><b>Say it once</b><p style="margin:6px 0 0">Don’t repeat a label in its hint, or a heading in its first sentence.</p></div><div><b>Numerals</b><p style="margin:6px 0 0">“3 servers”, not “three servers”. “2h”, not “2 hours ago”.</p></div></div>
+<h3>Be concise</h3><p class="lead">People read a phone screen in glances. Every word has to earn its place. Concise isn’t cold: one friendly word beats three polite ones.</p>
+<div class="tbl"><table><thead><tr><th>Rule</th><th>Do</th><th>Not</th></tr></thead><tbody>
+<tr><td>Lead with the point</td><td>Server is down. We’ll retry.</td><td>Unfortunately, it looks like the server may be down right now.</td></tr>
+<tr><td>Cut filler words</td><td>Enter a valid address.</td><td>Please just enter a valid address in order to continue.</td></tr>
+<tr><td>Verbs over nouns</td><td>Delete post</td><td>Post deletion</td></tr>
+<tr><td>One idea per sentence</td><td>Under 15 words, ideally under 10</td><td>Sentences joined with “and” or “so”</td></tr>
+<tr><td>No warm-up</td><td>Couldn’t load your timeline.</td><td>Oops! Something went wrong while loading.</td></tr>
+<tr><td>Skip what’s visible</td><td>Show 12 more replies</td><td>Click here to view more replies below</td></tr>
+<tr><td>Link, don’t explain</td><td>One sentence plus “Learn more”</td><td>A paragraph inside a toast or dialog</td></tr></tbody></table></div>
+<h3>Length limits</h3><div class="tbl"><table><thead><tr><th>Element</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Button</td><td>1–2 words, 3 at most</td></tr><tr><td>Tab</td><td>1 word</td></tr><tr><td>Badge</td><td>1–2 words</td></tr><tr><td>Field label</td><td>3 words</td></tr><tr><td>Field hint</td><td>10 words, one line</td></tr><tr><td>Toast</td><td>8 words, one sentence</td></tr><tr><td>Error</td><td>15 words: what happened, then what to do</td></tr><tr><td>Content warning label</td><td>4 words</td></tr><tr><td>Empty state</td><td>6-word headline plus one sentence</td></tr><tr><td>Notification</td><td>5-word title, 90-character body</td></tr></tbody></table></div>
+<h3>Before and after</h3><div class="tbl"><table><thead><tr><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>Are you sure you want to permanently delete this post?</td><td>Delete this post?</td></tr>
+<tr><td>Your post has been successfully published to the network.</td><td>Posted to 3 servers.</td></tr>
+<tr><td>Oops! Something went wrong while trying to load your timeline.</td><td>Couldn’t load your timeline. Try again.</td></tr>
+<tr><td>You have 3 new notifications waiting for you.</td><td>3 new notifications</td></tr>
+<tr><td>mastodon.example is currently unreachable, so we were unable to deliver your reply.</td><td>mastodon.example didn’t respond. Retrying in 5 minutes.</td></tr></tbody></table></div>
+<p class="lead" style="margin-top:12px">Quick test: read it aloud. If you take a breath mid-sentence, cut something.</p></section></main>
+<main class="view" id="v-access"><section class="block" style="padding-top:36px"><h2>Accessibility</h2><p class="lead">Every number here is computed live from the current palette, so reroll freely: colours that fail never get generated. Target is WCAG 2.2 AA.</p><div class="stats" id="stats"></div>
+<h3>Colour contrast</h3><div class="tbl"><table id="contrast"></table></div><h3>Component checks</h3><div class="stage col" id="tests" style="gap:10px"></div></section></main>
+<!-- COMPONENTS -->
+<main class="view" id="v-components"><section class="block" style="padding-top:36px"><h2>Components</h2><p class="lead">Plain HTML and CSS, themed with tokens on <code>:root</code>. Props below describe the component API; map them to attributes or framework props as you like.</p><div class="toc" id="toc"></div></section><div id="docs"></div></main>
+</div>
+
+<script>
+const av=(c,t,x='')=>`<span class="av ${x}" style="background:${c}">${t}</span>`;
+const ic=n=>`<i data-lucide="${({re:'message-circle',rep:'repeat-2',img:'image'})[n]||n}"></i>`;
+const C=[
+{id:'icon',name:'Icon',d:'Lucide is the only icon set in Skein. Names outside Lucide fail the type check and the Access tab.',
+demo:`${ic('house')}${ic('bell')}${ic('search')}${ic('send')}${ic('server')}${ic('shield-check')}${ic('heart')}`,
+code:`<Icon name="repeat-2" size={20} label="Boost" />`,
+p:[['name','LucideName','required','Kebab-case Lucide name, e.g. repeat-2'],['size','16 | 20 | 24','20','Pixel size, stroke stays 2'],['label','string','–','Sets role=img. Omit for decorative icons (aria-hidden)'],['tone','inherit | pri | sea | rose','inherit','Colour token; defaults to currentColor']]},
+{id:'button',name:'Button',d:'Triggers an action. One primary per screen.',
+demo:`<button class="btn">Post</button><button class="btn soft">Follow</button><button class="btn ghost">Cancel</button><button class="btn danger">Block server</button><button class="btn sm">Small</button><button class="btn lg">Large</button><button class="btn" disabled>Disabled</button>`,
+code:`<Button variant="primary" size="md">Post</Button>`,
+p:[['variant','primary | soft | ghost | danger','primary','Visual weight and intent'],['size','sm | md | lg','md','Padding and type size'],['disabled','boolean','false','Blocks interaction, dims to 45%'],['icon','ReactNode','–','Leading icon, 8px gap'],['onClick','() => void','–','Click handler']]},
+{id:'iconbutton',name:'IconButton',d:'Round, label-less action. Always needs an aria-label.',
+demo:`<button class="ib" aria-label="Reply">${ic('re')}</button><button class="ib on-boost" aria-label="Boost">${ic('rep')}</button><button class="ib on-fav" aria-label="Favourite">${ic('star')}</button>`,
+code:`<IconButton label="Boost" icon={Repeat} active tone="sea" />`,
+p:[['label','string','required','Accessible name'],['icon','ReactNode','required','24px glyph, 2px stroke'],['active','boolean','false','Applies the tone colour'],['tone','sea | gold | rose','–','Colour when active']]},
+{id:'avatar',name:'Avatar',d:'Squircle for people. Optional dot shows the account is verified on its server.',
+demo:`${av('var(--pri)','F','s')}${av('var(--sea)','M')}<span class="av" style="background:var(--rose)">K<i class="dot"></i></span>${av('var(--ink)','J','l')}`,
+code:`<Avatar name="Kai" src={url} size="md" verified />`,
+p:[['name','string','required','Initial fallback and alt text'],['src','string','–','Image URL'],['size','s | md | l','md','30 / 44 / 64px'],['verified','boolean','false','Seafoam status dot']]},
+{id:'badge',name:'Badge & count',d:'Short status labels and notification counts.',
+demo:`<span class="badge">Bot</span><span class="badge pri">Admin</span><span class="badge sea">Verified</span><span class="badge gold">Boosted</span><span class="count">12</span>`,
+code:`<Badge tone="sea">Verified</Badge>  <Count value={12} />`,
+p:[['tone','neutral | pri | sea | gold','neutral','Colour pair'],['children','ReactNode','required','Keep to one or two words'],['value','number','–','Count only; shows 99+ above 99']]},
+{id:'instance',name:'InstanceChip',d:'Shows which server a person or post lives on. Core to federation: always visible, never hidden in menus.',
+demo:`<span class="chip"><i></i>skein.social</span><span class="chip"><i style="background:#ffb534"></i>treehouse.town</span><span class="chip"><i style="background:#ee4466"></i>quiet.garden</span>`,
+code:`<InstanceChip domain="skein.social" color="#12a07c" />`,
+p:[['domain','string','required','Server hostname'],['color','string','derived','Dot colour; hashed from domain if omitted'],['onClick','() => void','–','Opens the server profile']]},
+{id:'field',name:'Field',d:'Labelled text input or textarea with hint and error states.',
+demo:`<div class="field" style="flex:1;min-width:200px"><label for="f1">Handle</label><input id="f1" placeholder="you@skein.social"><div class="hint">Includes your server.</div></div><div class="field err" style="flex:1;min-width:200px"><label for="f2">Server</label><input id="f2" value="skein..social" aria-invalid="true"><div class="hint">That address isn’t valid. Check for a stray dot.</div></div>`,
+code:`<Field label="Handle" hint="Includes your server." error={err} />`,
+p:[['label','string','required','Always visible, never placeholder-only'],['hint','string','–','Helper text, 13px'],['error','string','–','Replaces hint, rose border'],['multiline','boolean','false','Renders a textarea']]},
+{id:'switch',name:'Switch',d:'Instant on/off setting. Use a checkbox when a Save step is needed.',
+demo:`<label style="display:flex;gap:12px;align-items:center">Hide boosts from other servers <button class="sw-t" role="switch" aria-checked="true" data-sw></button></label><label style="display:flex;gap:12px;align-items:center">Approve followers <button class="sw-t" role="switch" aria-checked="false" data-sw></button></label>`,
+code:`<Switch checked={on} onChange={setOn} label="Approve followers" />`,
+p:[['checked','boolean','false','Current state'],['onChange','(v: boolean) => void','required','Fires immediately'],['label','string','required','Visible text beside the switch']]},
+{id:'tabs',name:'Tabs',d:'Switch between timelines. Equal width, selected tab gets a 3px primary underline.',
+demo:`<div class="tabs" role="tablist" data-tabs><button role="tab" aria-selected="true">Home</button><button role="tab" aria-selected="false">Local</button><button role="tab" aria-selected="false">Federated</button></div>`,
+code:`<Tabs value="home" items={['Home','Local','Federated']} />`,
+p:[['items','string[]','required','Tab labels, 2–4 recommended'],['value','string','items[0]','Selected tab'],['onChange','(v: string) => void','–','Selection handler']]},
+{id:'post',name:'Post',d:'The core unit. Author, server, content and actions. Reactions toggle in place.',
+demo:`<article class="post">${av('var(--sea)','M')}<div class="hd"><b>Mara Okafor</b><span>@mara</span><span class="chip" style="padding:0 9px 0 3px;font-size:12px"><i style="width:14px;height:14px"></i>treehouse.town</span><span>· 2h</span></div><div class="body"><p>Moved my account to a smaller server today. All 400 followers came along without me doing a thing.</p></div><div class="acts"><button class="ib" aria-label="Reply">${ic('re')}3</button><button class="ib" aria-label="Boost" data-tog="on-boost">${ic('rep')}<span>12</span></button><button class="ib" aria-label="Favourite" data-tog="on-fav">${ic('star')}<span>48</span></button><button class="ib" aria-label="Server info">${ic('globe')}</button></div></article>`,
+code:`<Post author={user} instance="treehouse.town" time="2h" stats={{replies:3,boosts:12,favs:48}} />`,
+p:[['author','User','required','Name, handle, avatar'],['instance','string','required','Rendered as an InstanceChip'],['content','ReactNode','required','Sanitised HTML'],['contentWarning','string','–','Collapses body behind ContentWarning'],['stats','{replies,boosts,favs}','–','Counts shown next to actions'],['boosted / favourited','boolean','false','Initial toggle state']]},
+{id:'cw',name:'ContentWarning',d:'Hides sensitive text until opened. The author’s warning is the label, shown verbatim.',
+demo:`<div class="post" style="grid-template-columns:1fr"><div class="cw" style="grid-column:1"><span><b>Politics</b>, 1 paragraph</span><button class="btn soft sm" data-reveal>Show</button></div></div>`,
+code:`<ContentWarning label="Politics">…</ContentWarning>`,
+p:[['label','string','required','Author-written warning'],['defaultOpen','boolean','false','Respect a user setting to expand all'],['children','ReactNode','required','Hidden content, including media']]},
+{id:'compose',name:'Compose',d:'Post editor with attachments, visibility and live character count.',
+demo:`<div class="compose"><textarea placeholder="What’s happening?" aria-label="Post text"></textarea><div class="ft"><button class="ib" aria-label="Add image">${ic('img')}</button><button class="ib" aria-label="Visibility: public">${ic('globe')}</button><span class="badge" style="margin-left:6px">Public</span><span style="color:var(--mute);font-size:13px;margin-left:auto;margin-right:10px">500</span><button class="btn sm" style="margin-left:0">Post</button></div></div>`,
+code:`<Compose limit={500} visibility="public" onSubmit={send} />`,
+p:[['limit','number','500','Server’s character limit; counter turns rose under 20'],['visibility','public | unlisted | followers | direct','public','Default audience'],['replyTo','Post','–','Prefills mention and thread'],['onSubmit','(draft) => Promise','required','Post button disabled while pending']]},
+{id:'toast',name:'Toast',d:'Brief confirmation with one optional action. Disappears after 5 seconds.',
+demo:`<div class="toast">Posted to 3 servers.<button>Undo</button></div><button class="btn soft" data-toast>${ic('bell')}Fire a toast</button>`,
+code:`toast({ message: 'Posted to 3 servers.', action: 'Undo' })`,
+p:[['message','string','required','Past tense, one sentence'],['action','string','–','One verb, gold text'],['duration','number','5000','Milliseconds before dismissal']]}
+];
+document.getElementById('toc').innerHTML=C.map(c=>`<a href="#${c.id}">${c.name}</a>`).join('');
+document.getElementById('docs').innerHTML=C.map(c=>`<section class="block" id="${c.id}"><h3 style="font-size:26px">${c.name}</h3><p class="lead" style="margin-bottom:12px">${c.d}</p><div class="stage ${['post','compose','tabs'].includes(c.id)?'col':''}">${c.demo}</div><pre></pre><div class="tbl"><table><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody>${c.p.map(r=>`<tr>${r.map(x=>`<td>${x.replace(/</g,'&lt;')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('');
+document.querySelectorAll('#docs section').forEach((s,i)=>s.querySelector('pre').textContent=C[i].code);
+function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav.main button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));}
+document.querySelectorAll('nav.main button').forEach(b=>b.onclick=()=>{show(b.dataset.v);try{history.replaceState(null,'','#'+b.dataset.v)}catch(e){};scrollTo(0,0)});
+const h=location.hash.slice(1);if(h==='components'||C.some(c=>c.id===h))show('components');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-sw]');if(t)t.setAttribute('aria-checked',t.getAttribute('aria-checked')!=='true');
+const g=e.target.closest('[data-tog]');if(g){const on=g.classList.toggle(g.dataset.tog),n=g.querySelector('span');n.textContent=+n.textContent+(on?1:-1)}
+const r=e.target.closest('[data-reveal]');if(r){const o=r.textContent==='Show';r.textContent=o?'Hide':'Show';r.closest('.cw').firstElementChild.innerHTML=o?'Mara says the new server is faster, and the cat approves.':'<b>Politics</b>, 1 paragraph'}
+const tb=e.target.closest('[data-tabs] button');if(tb)tb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b===tb))});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hsl=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')};
+const lum=x=>{const c=[1,3,5].map(i=>parseInt(x.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function fit(h,s,bg,min,d,l){let x=hsl(h,s,l);while(cr(x,bg)<min&&l>4&&l<97){l+=d*2;x=hsl(h,s,l)}return x}
+function gen(h,j){const[sh,rh,gh]=j,soft=hsl(h,100,93),sunk=hsl(h,28,90),db=hsl(h,45,9),dk=hsl(h,35,19),dsoft=hsl(h,50,25);
+return{L:{bg:hsl(h,30,95),surface:'#ffffff',sunk,line:hsl(h,24,84),ink:hsl(h,45,12),mute:fit(h,18,sunk,4.6,-1,45),pri:fit(h,80,soft,4.6,-1,58),'pri-ink':'#ffffff','pri-soft':soft,gold:hsl(gh,100,60),sea:fit(sh,80,'#ffffff',5.2,-1,40),rose:fit(rh,80,'#ffffff',4.8,-1,55)},
+D:{bg:db,surface:hsl(h,35,14),sunk:dk,line:hsl(h,30,27),ink:hsl(h,60,95),mute:fit(h,25,dk,4.6,1,60),pri:fit(h,100,dsoft,4.6,1,62),'pri-ink':db,'pri-soft':dsoft,gold:hsl(gh,100,60),sea:fit(sh,70,dk,4.6,1,50),rose:fit(rh,90,dk,4.6,1,62)}}}
+const ADJ=['Dusk','Tide','Moss','Ember','Frost','Plum','Saffron','Lagoon','Velvet','Meadow'],NOUN=['Moth','Kite','Otter','Lantern','Finch','Harbor','Orchard','Heron','Quilt','Comet'],pick=a=>a[Math.floor(Math.random()*a.length)];
+let P;
+const PAIRS=[['Body text on surface','ink','surface',4.5],['Body text on page','ink','bg',4.5],['Secondary text on surface','mute','surface',4.5],['Secondary text on wells and badges','mute','sunk',4.5],['Accent text and links','pri','surface',4.5],['Primary button label','pri-ink','pri',4.5],['Soft button and badge text','pri','pri-soft',4.5],['Danger button and count label','pri-ink','rose',4.5],['Rose text','rose','surface',4.5],['Federated text','sea','surface',4.5],['Text on highlight fill','ink','gold',4.5],['Input borders and switch track','mute','surface',3],['Focus ring and selected tab','pri','surface',3]];
+const badge=(r,m)=>r>=7&&m<=4.5?'<span class="badge sea">AAA</span>':r>=m?'<span class="badge sea">AA</span>':'<span class="badge bad">Fail</span>';
+function apply(p){P=p;let st=$('#pal');if(!st){st=document.createElement('style');st.id='pal';document.head.appendChild(st)}
+const v=T=>Object.entries(T).map(([k,x])=>`--${k}:${x}`).join(';');
+st.textContent=`:root{${v(p.L)}}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){${v(p.D)}}}:root[data-theme=dark]{${v(p.D)}}`;
+const nm=[['Thread','pri'],['Ink','ink'],['Marigold','gold'],['Seafoam','sea'],['Rose','rose'],['Mist','bg']];
+$('.sw').innerHTML=nm.map(([n,k])=>{const x=p.L[k],t=cr(x,'#ffffff')>cr(x,p.L.ink)?'#ffffff':p.L.ink;return `<div style="background:${x};color:${t}"><b>${n}</b>${x.toUpperCase()} · ${cr(x,t).toFixed(1)}:1 text</div>`}).join('');
+const role={bg:'Page background',surface:'Cards, inputs',sunk:'Wells, badges',line:'Dividers, decoration',ink:'Body text',mute:'Secondary text, control borders',pri:'Actions, links, selection','pri-ink':'Text on pri and rose fills','pri-soft':'Soft buttons, badges',gold:'Highlights, never text',sea:'Federated, verified',rose:'Likes, danger'};
+$('#tokens').innerHTML='<thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead><tbody>'+Object.keys(role).map(k=>`<tr><td>--${k}</td><td><i class="dot2" style="background:${p.L[k]}"></i>${p.L[k]}</td><td><i class="dot2" style="background:${p.D[k]}"></i>${p.D[k]}</td><td>${role[k]}</td></tr>`).join('')+'</tbody>';
+let pass=0,tot=0,low=99;const rows=PAIRS.map(([n,a,b,m])=>{const l=cr(p.L[a],p.L[b]),d=cr(p.D[a],p.D[b]);[l,d].forEach(r=>{tot++;if(r>=m)pass++;low=Math.min(low,r)});return `<tr><td>${n}</td><td>${l.toFixed(1)}:1 ${badge(l,m)}</td><td>${d.toFixed(1)}:1 ${badge(d,m)}</td><td>${m}:1</td></tr>`});
+$('#contrast').innerHTML='<thead><tr><th>Pair</th><th>Light</th><th>Dark</th><th>Needs</th></tr></thead><tbody>'+rows.join('')+'</tbody>';
+P.stat={pass,tot,low};if($('#v-access').classList.contains('on'))runTests();lucide.createIcons()}
+function runTests(){$$('.view').forEach(e=>e.style.display='block');
+const bad=(s,f)=>$$(s).filter(f).length,mt=$('meta[name=viewport]').content;
+const rm=[...document.styleSheets].some(s=>{try{return[...s.cssRules].some(r=>r.conditionText&&r.conditionText.includes('reduced-motion'))}catch(e){return false}});
+const R=[['Icon-only buttons have an accessible name',bad('button',b=>!b.textContent.trim()&&!b.getAttribute('aria-label'))],
+['Icons are Lucide only (logo mark excepted)',bad('svg',s=>!s.closest('[style*="position:absolute"]')&&!s.classList.contains('lucide')&&!s.querySelector('use[href="#mk"]'))],
+['Form fields are linked to a label',bad('input,textarea',i=>!(i.getAttribute('aria-label')||(i.labels&&i.labels.length)))],
+['Switches expose their state',bad('[role=switch]',s=>!s.hasAttribute('aria-checked'))],
+['Tabs expose their selection',bad('[role=tab]',t=>!t.hasAttribute('aria-selected'))],
+['Touch targets are at least 24px',bad('.ib,.btn,.sw-t,.tabs button,.toc a',e=>e.offsetHeight<24||e.offsetWidth<24)],
+['Images have alt text',bad('img',i=>!i.hasAttribute('alt'))],
+['Reduced motion is respected',rm?0:1],['Zoom is not blocked',/user-scalable|maximum-scale/.test(mt)?1:0],['Page language is set',document.documentElement.lang?0:1]];
+$$('.view').forEach(e=>e.style.display='');
+const ok=R.filter(r=>!r[1]).length;
+$('#tests').innerHTML=R.map(([n,c])=>`<div class="t ${c?'no':'ok'}"><i data-lucide="${c?'x-circle':'check-circle-2'}"></i><span style="color:var(--ink)">${n}${c?` (${c} found)`:''}</span></div>`).join('');
+const s=P.stat;$('#stats').innerHTML=`<div class="stat"><b>${s.pass}/${s.tot}</b>contrast checks pass</div><div class="stat"><b>${s.low.toFixed(1)}:1</b>lowest ratio</div><div class="stat"><b>${ok}/${R.length}</b>component checks pass</div><div class="stat"><b>${$$('svg.lucide').length}</b>Lucide icons on page</div>`;lucide.createIcons()}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#tstack').appendChild(t);setTimeout(()=>t.remove(),3200)}
+function reroll(){const h=Math.random()*360,j=[150+Math.random()*30,342+Math.random()*16,34+Math.random()*14];apply(gen(h,j));toast('New palette: '+pick(ADJ)+' '+pick(NOUN))}
+$('#igrid').innerHTML=['house','bell','search','send','server','shield-check','heart','link','message-circle','repeat-2','star','image','globe','user','settings','dices'].map(n=>`<div><i data-lucide="${n}"></i>${n}</div>`).join('');
+apply(gen(242,[162,350,40]));
+$('#reroll').onclick=reroll;
+$('.hero .mark').onclick=e=>{const m=e.currentTarget;m.classList.remove('go');void m.offsetWidth;m.classList.add('go');reroll()};
+$$('nav.main button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v==='access')runTests()}));
+document.addEventListener('click',e=>{if(e.target.closest('[data-toast]'))toast('Posted to 3 servers.')});
+{const h=location.hash.slice(1);if(['guide','access','brand'].includes(h)){show(h);if(h==='access')runTests()}}
+lucide.createIcons();
+</script></body></html>

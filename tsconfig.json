@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@fargone/uis": ["./src/index.ts"],
+      "@fargone/uis/rite": ["./src/rite/index.ts"],
+      "@fargone/uis/botanical": ["./src/botanical/index.ts"],
+      "@fargone/uis/skein": ["./src/skein/index.ts"]
+    }
+  },
+  "include": ["src", "site"]
+}

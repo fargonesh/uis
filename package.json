@@ -1,0 +1,85 @@
+{
+  "name": "@fargone/uis",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "One React component library, three design systems: rite, Botanical UI and Skein UI.",
+  "keywords": [
+    "react",
+    "component-library",
+    "design-system",
+    "tailwind",
+    "rite",
+    "botanical-ui",
+    "skein"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./rite": {
+      "types": "./dist/types/rite/index.d.ts",
+      "import": "./dist/rite.js",
+      "require": "./dist/rite.cjs"
+    },
+    "./botanical": {
+      "types": "./dist/types/botanical/index.d.ts",
+      "import": "./dist/botanical.js",
+      "require": "./dist/botanical.cjs"
+    },
+    "./skein": {
+      "types": "./dist/types/skein/index.d.ts",
+      "import": "./dist/skein.js",
+      "require": "./dist/skein.cjs"
+    },
+    "./style.css": "./dist/uis.css",
+    "./botanical/gradient.webp": "./dist/botanical/gradient.webp"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:lib && npm run build:site",
+    "build:lib": "tsc -p tsconfig.lib.json && vite build --config vite.lib.config.ts && mkdir -p dist/botanical && cp src/botanical/images/gradient.webp dist/botanical/gradient.webp",
+    "build:site": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm run typecheck && npm run build:lib"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "fast-average-color": "^9.4.0",
+    "highlight.js": "^11.11.1",
+    "lucide-react": "^1.66.0",
+    "react-chartjs-2": "^5.3.1"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "gsap": "^3.15.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.17",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

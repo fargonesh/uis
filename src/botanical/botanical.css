@@ -1,0 +1,159 @@
+
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* CSS Variables */
+:root,
+[data-ui="botanical"] {
+  --bio-ink: #0a0a0a;
+  --bio-paper: #f4f1ea;
+  --bio-primary: #ff3300;
+  --bio-secondary: #ccff00;
+  --bio-accent: #ff6b6b;
+  --bio-gray: #e5e5e5;
+  /* Legacy names for backwards compatibility */
+  --bio-red: #ff3300;
+  --bio-green: #ccff00;
+}
+
+/* Custom Dither Effect Class */
+.dither-img {
+  filter: grayscale(100%) contrast(120%);
+  mix-blend-mode: multiply;
+}
+
+
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Syntax Highlighting Theme - Botanical Dark Mode */
+
+[data-ui="botanical"] .hljs {
+  background: #1a1a1a;
+  color: #e5e5e5;
+  padding: 0;
+  margin: 0;
+  display: block;
+}
+
+/* Keywords - Secondary Color (default: Bio Green) */
+[data-ui="botanical"] .hljs-keyword, [data-ui="botanical"] .hljs-selector-tag, [data-ui="botanical"] .hljs-literal, [data-ui="botanical"] .hljs-section, [data-ui="botanical"] .hljs-link, [data-ui="botanical"] .hljs-title {
+  color: var(--bio-secondary, #ccff00);
+  font-weight: 600;
+}
+
+/* Strings - Accent Color (default: light coral) */
+[data-ui="botanical"] .hljs-string, [data-ui="botanical"] .hljs-title.class_, [data-ui="botanical"] .hljs-title.class_.inherited__ {
+  color: var(--bio-accent, #ff6b6b);
+}
+
+/* Numbers and Booleans - Primary Color (default: orange-red) */
+[data-ui="botanical"] .hljs-number, [data-ui="botanical"] .hljs-literal {
+  color: var(--bio-primary, #ff3300);
+}
+
+/* Functions - Light blue */
+[data-ui="botanical"] .hljs-title.function_, [data-ui="botanical"] .hljs-title.function_.invoke__, [data-ui="botanical"] .hljs-attr {
+  color: #99ccff;
+}
+
+/* Variables and attributes - Accent variant */
+[data-ui="botanical"] .hljs-variable, [data-ui="botanical"] .hljs-template-variable {
+  color: #ffcc99;
+}
+
+/* Comments - Muted gray */
+[data-ui="botanical"] .hljs-comment, [data-ui="botanical"] .hljs-quote {
+  color: #888888;
+  font-style: italic;
+}
+
+/* Symbols and punctuation - Secondary Color */
+[data-ui="botanical"] .hljs-symbol, [data-ui="botanical"] .hljs-bullet {
+  color: var(--bio-secondary, #ccff00);
+}
+
+/* Attributes and Tags - Accent Color */
+[data-ui="botanical"] .hljs-tag, [data-ui="botanical"] .hljs-name, [data-ui="botanical"] .hljs-type {
+  color: var(--bio-accent, #ff6b6b);
+}
+
+/* Built-in classes - Secondary variant */
+[data-ui="botanical"] .hljs-built_in, [data-ui="botanical"] .hljs-class .hljs-title {
+  color: #99ffcc;
+}
+
+/* Meta/Special - Secondary variant */
+[data-ui="botanical"] .hljs-meta, [data-ui="botanical"] .hljs-meta .hljs-string {
+  color: #99ffcc;
+}
+
+/* Emphasis */
+[data-ui="botanical"] .hljs-emphasis {
+  font-style: italic;
+}
+
+[data-ui="botanical"] .hljs-strong {
+  font-weight: bold;
+}
+
+/* Additional syntax highlighting rules for better specificity */
+[data-ui="botanical"] .language-typescript .hljs-keyword {
+  color: var(--bio-secondary, #ccff00);
+}
+
+[data-ui="botanical"] .language-typescript .hljs-title {
+  color: #99ccff;
+}
+
+/* Interface/Type definitions - Secondary Color */
+[data-ui="botanical"] .hljs-keyword:not(.hljs-title.class_) {
+  color: var(--bio-secondary, #ccff00);
+}
+
+/* Ensure good contrast and readability */
+[data-ui="botanical"] pre.language-typescript {
+  background: #1a1a1a;
+  color: #e5e5e5;
+}
+
+[data-ui="botanical"] pre.language-typescript code {
+  background: transparent;
+}
+
+/* Hover effects for code area */
+[data-ui="botanical"] .hljs {
+  transition: all 0.3s ease;
+}
+
+/* Additional styling for code blocks */
+[data-ui="botanical"] code.hljs {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+
+/* Botanical scope: fonts + paper background. ThemeProvider renders this wrapper. */
+[data-ui="botanical"] {
+  --ui-font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --ui-font-serif: "Cinzel", Georgia, serif;
+  --ui-font-mono: "Space Mono", ui-monospace, monospace;
+  font-family: var(--ui-font-sans);
+  color: var(--bio-ink);
+}
+.bio-gradient {
+  background-image: var(--bio-gradient, none);
+  background-position: center;
+  background-size: cover;
+}
